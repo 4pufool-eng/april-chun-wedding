@@ -37,7 +37,11 @@ export default function App() {
     // On the cover, the phone's status bar and any bounce/overscroll area match the ticket colours,
     // so the ticket reads as edge-to-edge from top to bottom.
     document.body.style.background = stage === 'rsvp' ? '#FFFFFF' : 'linear-gradient(#4A0E10 0 50%, #3E0B0D 50% 100%)';
-    document.documentElement.style.background = stage === 'rsvp' ? '#FFFFFF' : '#3E0B0D';
+    // The area above the page (pull-down bounce on iPhone) uses the ticket's top burgundy,
+    // and the bounce itself is switched off on the cover so no other colour can show.
+    document.documentElement.style.background = stage === 'rsvp' ? '#FFFFFF' : '#4A0E10';
+    document.documentElement.style.overscrollBehaviorY = stage === 'rsvp' ? '' : 'none';
+    document.body.style.overscrollBehaviorY = stage === 'rsvp' ? '' : 'none';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', stage === 'rsvp' ? '#FFFFFF' : '#4A0E10');
   }, [stage]);
 
