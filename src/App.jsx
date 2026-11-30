@@ -34,8 +34,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.style.background = stage === 'rsvp' ? '#FFFFFF' : '#000000';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', stage === 'rsvp' ? '#FFFFFF' : '#000000');
+    // On the cover, the phone's status bar and any bounce/overscroll area match the ticket colours,
+    // so the ticket reads as edge-to-edge from top to bottom.
+    document.body.style.background = stage === 'rsvp' ? '#FFFFFF' : 'linear-gradient(#4A0E10 0 50%, #3E0B0D 50% 100%)';
+    document.documentElement.style.background = stage === 'rsvp' ? '#FFFFFF' : '#3E0B0D';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', stage === 'rsvp' ? '#FFFFFF' : '#4A0E10');
   }, [stage]);
 
   const openRsvp = useCallback(() => {
@@ -70,10 +73,10 @@ export default function App() {
       )}
       {showTicket && (
         <div
-          className={`${showRsvp ? 'fixed inset-0 z-10' : 'relative'} flex min-h-[100svh] justify-center bg-black transition-opacity duration-500 ease-in-out`}
+          className={`${showRsvp ? 'fixed inset-0 z-10' : 'relative'} flex min-h-[100svh] justify-center bg-black supports-[height:100dvh]:min-h-[100dvh] transition-opacity duration-500 ease-in-out`}
           style={{ opacity: stage === 'fading' ? 0 : 1 }}
         >
-          <div className="mx-auto flex h-[100svh] max-h-[932px] min-h-[640px] w-full max-w-app items-stretch self-center">
+          <div className="mx-auto flex h-[100svh] min-h-[600px] w-full max-w-app items-stretch self-center supports-[height:100dvh]:h-[100dvh] min-[431px]:max-h-[932px]">
             <Ticket key={coverKey} ticketNumber={ticketNumber} torn={stage !== 'cover'} onSlideComplete={openRsvp} />
           </div>
         </div>
