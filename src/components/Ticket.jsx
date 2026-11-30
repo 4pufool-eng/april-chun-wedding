@@ -73,19 +73,12 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
 
       {/* Ticket · Stub */}
       <section
-        className="ticket-shadow relative flex shrink-0 flex-col gap-[22px] overflow-hidden rounded-t-[4px] bg-stub px-6 pt-6 min-[431px]:rounded-b-[18px]"
-        style={{ paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom) + 20px))', marginTop: tear ? 16 : 0, transform: stubTear ? 'translateY(16px) rotate(1.5deg)' : 'none', transformOrigin: '70% 0%', transition: motion }}
+        className="ticket-shadow relative flex shrink-0 flex-col gap-4 overflow-hidden rounded-t-[4px] bg-stub px-6 pt-5 min-[431px]:rounded-b-[18px]"
+        style={{ paddingBottom: 'max(24px, calc(env(safe-area-inset-bottom) + 12px))', marginTop: tear ? 16 : 0, transform: stubTear ? 'translateY(16px) rotate(1.5deg)' : 'none', transformOrigin: '70% 0%', transition: motion }}
       >
         <span className="perforation absolute left-[18px] right-[18px] top-0" aria-hidden="true" />
-        <div className="flex flex-col items-center gap-2 text-center">
+        <div className="flex justify-center text-center">
           <span className="text-[16px] font-bold leading-[19px] tracking-[0.16em] text-white">ADMIT ONE</span>
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span className="text-[12px] font-semibold leading-[14px] tracking-[0.24em] text-cream">VIP GUEST</span>
-            <span className="text-[12px] leading-[14px] text-blush" aria-hidden="true">·</span>
-            <span className="font-mono text-[11px] leading-4 tracking-[0.08em] text-blush">
-              SERIAL {num} / {pad(SITE.totalTickets)}
-            </span>
-          </div>
         </div>
         <SlideToRsvp onComplete={onSlideComplete} />
         <Notches position="top" />
