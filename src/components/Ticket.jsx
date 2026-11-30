@@ -77,9 +77,6 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
         style={{ paddingBottom: 'max(24px, calc(env(safe-area-inset-bottom) + 12px))', marginTop: tear ? 16 : 0, transform: stubTear ? 'translateY(16px) rotate(1.5deg)' : 'none', transformOrigin: '70% 0%', transition: motion }}
       >
         <span className="perforation absolute left-[18px] right-[18px] top-0" aria-hidden="true" />
-        <div className="flex justify-center text-center">
-          <span className="text-[16px] font-bold leading-[19px] tracking-[0.16em] text-white">ADMIT ONE</span>
-        </div>
         <SlideToRsvp onComplete={onSlideComplete} />
         <Notches position="top" />
       </section>
