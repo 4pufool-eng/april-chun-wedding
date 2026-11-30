@@ -85,7 +85,7 @@ export default function App() {
       )}
       {showTicket && (
         <div
-          className={`${showRsvp ? 'fixed inset-0 z-10 bg-transparent' : 'relative bg-black'} flex min-h-[100svh] justify-center supports-[height:100dvh]:min-h-[100dvh] `}
+          className={`${showRsvp ? 'fixed inset-0 z-10 bg-transparent' : 'relative bg-[#4A0E10] min-[431px]:bg-black'} flex min-h-[100svh] justify-center supports-[height:100dvh]:min-h-[100dvh] `}
         >
           <div className="mx-auto flex h-[100svh] min-h-[600px] w-full max-w-app items-stretch self-center supports-[height:100dvh]:h-[100dvh] min-[431px]:max-h-[932px]">
             <Ticket key={coverKey} ticketNumber={ticketNumber} torn={stage !== 'cover'} onSlideComplete={openRsvp} />
