@@ -6,8 +6,6 @@
   /* Lock the light design so phones in dark mode don't recolour the page */
   :root { color-scheme: only light; }
   html { -webkit-text-size-adjust: 100%; color-scheme: only light; }
-  /* Top and bottom bars fade between burgundy and white over 1 second */
-  html, body { transition: background-color 1s ease-in-out; }
   input, select, textarea { background-color: #FFFFFF; color: #231C1D; }
   input::placeholder, textarea::placeholder { color: #8A8585; opacity: 1; }
   body {
@@ -36,4 +34,3 @@
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
 }
 
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

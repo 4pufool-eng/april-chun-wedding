@@ -34,8 +34,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    // Switch the phone's top and bottom bars to white the moment the RSVP page starts fading in.
-    const light = stage === 'rsvp' || stage === 'fading';
+    const light = stage === 'rsvp';
     // On the cover, the phone's status bar and any bounce/overscroll area match the ticket colours,
     // so the ticket reads as edge-to-edge from top to bottom.
     document.body.style.backgroundColor = light ? '#FFFFFF' : '#4A0E10';
@@ -50,13 +49,11 @@ export default function App() {
   const openRsvp = useCallback(() => {
     const quick = reduceMotion();
     setStage('torn');
+    // After the tear animation, switch straight to the RSVP page (no fade).
     setTimeout(() => {
-      setStage('fading');
       window.scrollTo(0, 0);
-      setTimeout(() => {
-        setStage('rsvp');
-        if (window.location.hash !== '#rsvp') window.history.pushState(null, '', '#rsvp');
-      }, quick ? 0 : 1000);
+      setStage('rsvp');
+      if (window.location.hash !== '#rsvp') window.history.pushState(null, '', '#rsvp');
     }, quick ? 0 : 450 + 350);
   }, []);
 
@@ -68,12 +65,12 @@ export default function App() {
   }, []);
 
   const showTicket = stage !== 'rsvp';
-  const showRsvp = stage === 'fading' || stage === 'rsvp';
+  const showRsvp = stage === 'rsvp';
 
   return (
     <>
       {showRsvp && (
-        <div className="animate-[fadeIn_1000ms_ease-in-out_both] bg-white" style={{ animationName: stage === 'fading' ? 'fadeIn' : 'none' }}>
+        <div className="bg-white">
           <RsvpPage onBack={backToTicket} />
         </div>
       )}
@@ -88,8 +85,7 @@ export default function App() {
       )}
       {showTicket && (
         <div
-          className={`${showRsvp ? 'fixed inset-0 z-10 bg-transparent' : 'relative bg-black'} flex min-h-[100svh] justify-center supports-[height:100dvh]:min-h-[100dvh] transition-opacity duration-1000 ease-in-out`}
-          style={{ opacity: stage === 'fading' ? 0 : 1 }}
+          className={`${showRsvp ? 'fixed inset-0 z-10 bg-transparent' : 'relative bg-black'} flex min-h-[100svh] justify-center supports-[height:100dvh]:min-h-[100dvh] `}
         >
           <div className="mx-auto flex h-[100svh] min-h-[600px] w-full max-w-app items-stretch self-center supports-[height:100dvh]:h-[100dvh] min-[431px]:max-h-[932px]">
             <Ticket key={coverKey} ticketNumber={ticketNumber} torn={stage !== 'cover'} onSlideComplete={openRsvp} />
