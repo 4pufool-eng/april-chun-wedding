@@ -44,10 +44,11 @@ function CouplePhoto() {
 export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
   const num = pad(ticketNumber);
   const motion = 'transform 450ms cubic-bezier(.65,0,.35,1), margin 450ms cubic-bezier(.65,0,.35,1)';
-  // On phones the ticket fills the screen, so it stays in one piece (no tilt or gap that would show the edges).
-  // On larger screens the original tear (tilt + gap) is kept.
+  // On phones the ticket fills the screen up to the status bar, so the top part stays fixed to the top
+  // and the stub tears away downward instead. On larger screens the original tear is kept.
   const isPhone = typeof window !== 'undefined' && window.matchMedia?.('(max-width: 430px)').matches;
   const tear = torn && !isPhone;
+  const stubTear = torn && isPhone;
 
   return (
     <article className="flex h-full w-full flex-col" aria-label="Wedding invitation ticket">
@@ -74,7 +75,7 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
       {/* Ticket · Stub */}
       <section
         className="ticket-shadow relative flex shrink-0 flex-col gap-[22px] overflow-hidden rounded-t-[4px] bg-stub px-6 pt-6 min-[431px]:rounded-b-[18px]"
-        style={{ paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom) + 20px))', marginTop: tear ? 16 : 0, transition: motion }}
+        style={{ paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom) + 20px))', marginTop: tear ? 16 : 0, transform: stubTear ? 'translateY(16px) rotate(1.5deg)' : 'none', transformOrigin: '70% 0%', transition: motion }}
       >
         <span className="perforation absolute left-[18px] right-[18px] top-0" aria-hidden="true" />
         <div className="flex items-end justify-between gap-3">
