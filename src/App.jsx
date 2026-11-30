@@ -75,6 +75,15 @@ export default function App() {
           <RsvpPage onBack={backToTicket} />
         </div>
       )}
+      {showTicket && !showRsvp && (
+        // Colour layer that reaches past the screen edges, so anything above the ticket is burgundy
+        // and anything below it (bounce, browser toolbar area) is the stub colour.
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 -bottom-[50vh] -top-[50vh] -z-10"
+          style={{ background: 'linear-gradient(#4A0E10 0 50%, #3E0B0D 50% 100%)' }}
+        />
+      )}
       {showTicket && (
         <div
           className={`${showRsvp ? 'fixed inset-0 z-10' : 'relative'} flex min-h-[100svh] justify-center bg-black supports-[height:100dvh]:min-h-[100dvh] transition-opacity duration-500 ease-in-out`}
