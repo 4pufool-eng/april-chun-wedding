@@ -5,7 +5,7 @@ export default {
     extend: {
       colors: {
         burgundy: '#4A0E10',      // ticket main, buttons, headings
-        stub: '#3E0B0D',          // ticket stub
+        stub: '#4A0E10',          // ticket stub (same burgundy as the main ticket so phone edges show one tone)
         wine: '#8C2A2E',          // slider progress fill
         rose: '#9C6B6D',          // sending button, unselected radio ring
         ink: '#231C1D',           // body text
