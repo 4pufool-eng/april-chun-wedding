@@ -36,7 +36,7 @@ export default function App() {
   useEffect(() => {
     // On the cover, the phone's status bar and any bounce/overscroll area match the ticket colours,
     // so the ticket reads as edge-to-edge from top to bottom.
-    document.body.style.background = stage === 'rsvp' ? '#FFFFFF' : 'linear-gradient(#4A0E10 0 50%, #3E0B0D 50% 100%)';
+    document.body.style.background = stage === 'rsvp' ? '#FFFFFF' : '#4A0E10';
     // The area above the page (pull-down bounce on iPhone) uses the ticket's top burgundy,
     // and the bounce itself is switched off on the cover so no other colour can show.
     document.documentElement.style.background = stage === 'rsvp' ? '#FFFFFF' : '#4A0E10';
@@ -81,7 +81,7 @@ export default function App() {
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-x-0 -bottom-[50vh] -top-[50vh] -z-10"
-          style={{ background: 'linear-gradient(#4A0E10 0 50%, #3E0B0D 50% 100%)' }}
+          style={{ background: '#4A0E10' }}
         />
       )}
       {showTicket && (
