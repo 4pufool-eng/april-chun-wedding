@@ -19,11 +19,11 @@ var SUMMARY_NAME = 'Summary';
 var TIME_ZONE = 'Asia/Kuala_Lumpur';
 var HEADERS = [
   'Timestamp', 'Guest Name', 'Email', 'Phone', 'Attendance Status', 'Number of Guests',
-  'Additional Guest Names', 'Meal Choices', 'Fjord Trout (qty)', 'Short Ribs (qty)',
+  'Additional Guest Names', 'Main Course', 'Oven Baked Norwegian Fjord Trout (qty)', '12 Hours Braised Short Ribs (qty)',
   'Dietary Requirements', 'Message', 'Submission ID', 'Last Updated'
 ];
 var COL = { timestamp: 1, name: 2, email: 3, submissionId: 13, updated: 14 };
-var MEALS = { trout: 'Fjord Trout', ribs: 'Short Ribs' };
+var MEALS = { trout: 'Oven Baked Norwegian Fjord Trout', ribs: '12 Hours Braised Short Ribs' };
 var MAX_GUESTS = 1;
 
 /** Run once from the editor. Creates the RSVPs and Summary tabs. */
@@ -53,6 +53,13 @@ function setup() {
   ]);
   sum.getRange('A1').setFontWeight('bold');
   sum.autoResizeColumn(1);
+
+  // Who chose which main course (updates automatically as RSVPs arrive).
+  sum.getRange('D1:E1').setValues([[MEALS.trout, MEALS.ribs]]).setFontWeight('bold').setBackground('#4A0E10').setFontColor('#FFFFFF');
+  sum.getRange('D2').setFormula('=IFERROR(SORT(FILTER(' + r + 'B2:B, ' + r + 'I2:I>0)), "No one yet")');
+  sum.getRange('E2').setFormula('=IFERROR(SORT(FILTER(' + r + 'B2:B, ' + r + 'J2:J>0)), "No one yet")');
+  sum.setColumnWidth(4, 260);
+  sum.setColumnWidth(5, 260);
 
   if (!PropertiesService.getScriptProperties().getProperty('SHARED_SECRET')) {
     throw new Error('Sheets are ready. Now add SHARED_SECRET in Project Settings → Script properties.');
@@ -109,7 +116,7 @@ function submit_(body) {
 
     var mealCounts = { trout: 0, ribs: 0 };
     d.meals.forEach(function (m) { mealCounts[m] += 1; });
-    var mealText = d.meals.map(function (m, i) { return (i === 0 ? d.name : (d.guestNames[i - 1] || 'Guest ' + (i + 1))) + ': ' + MEALS[m]; }).join('; ');
+    var mealText = d.meals.length === 1 ? MEALS[d.meals[0]] : d.meals.map(function (m, i) { return (i === 0 ? d.name : (d.guestNames[i - 1] || 'Guest ' + (i + 1))) + ': ' + MEALS[m]; }).join('; ');
 
     var values = [
       now,
