@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-black font-sans text-ink antialiased;
+    margin: 0;
+  }
+  :focus-visible { outline: 2px solid #8C2A2E; outline-offset: 2px; }
+  /* iOS zooms into inputs under 16px; Figma uses 15px, so we keep 15px visually but avoid zoom */
+  input, select, textarea { font-size: 16px; }
+  @media (min-width: 431px) { input, select, textarea { font-size: 15px; } }
+}
+
+@layer utilities {
+  .perforation {
+    height: 1.5px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 4px, transparent 4px 8px);
+  }
+  .ticket-shadow { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+  .sr-only-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin-slow { animation: spin 0.9s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
