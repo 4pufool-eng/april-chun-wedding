@@ -49,8 +49,8 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
     <article className="flex h-full w-full flex-col" aria-label="Wedding invitation ticket">
       {/* Ticket · Main */}
       <section
-        className="ticket-shadow relative flex min-h-0 flex-1 flex-col gap-[14px] overflow-hidden rounded-t-[18px] rounded-b-[4px] bg-burgundy px-[18px] pb-[22px] pt-10"
-        style={{ transform: torn ? 'rotate(-1.5deg) translateY(-8px)' : 'none', transformOrigin: '30% 100%', transition: motion }}
+        className="ticket-shadow relative flex min-h-0 flex-1 flex-col gap-[14px] overflow-hidden rounded-b-[4px] bg-burgundy px-[18px] pb-[22px] min-[431px]:rounded-t-[18px]"
+        style={{ paddingTop: 'max(40px, calc(env(safe-area-inset-top) + 20px))', transform: torn ? 'rotate(-1.5deg) translateY(-8px)' : 'none', transformOrigin: '30% 100%', transition: motion }}
       >
         <header className="flex items-center justify-between">
           <span className="text-[10px] font-bold tracking-[0.18em] text-white">ADMIT ONE</span>
@@ -69,8 +69,8 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
 
       {/* Ticket · Stub */}
       <section
-        className="ticket-shadow relative flex shrink-0 flex-col gap-[22px] overflow-hidden rounded-t-[4px] rounded-b-[18px] bg-stub px-6 pb-8 pt-6"
-        style={{ marginTop: torn ? 16 : 0, transition: motion }}
+        className="ticket-shadow relative flex shrink-0 flex-col gap-[22px] overflow-hidden rounded-t-[4px] bg-stub px-6 pt-6 min-[431px]:rounded-b-[18px]"
+        style={{ paddingBottom: 'max(32px, calc(env(safe-area-inset-bottom) + 20px))', marginTop: torn ? 16 : 0, transition: motion }}
       >
         <span className="perforation absolute left-[18px] right-[18px] top-0" aria-hidden="true" />
         <div className="flex items-end justify-between gap-3">
