@@ -3,7 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; }
+  /* Lock the light design so phones in dark mode don't recolour the page */
+  :root { color-scheme: only light; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: only light; }
+  input, select, textarea { background-color: #FFFFFF; color: #231C1D; }
+  input::placeholder, textarea::placeholder { color: #8A8585; opacity: 1; }
   body {
     @apply bg-black font-sans text-ink antialiased;
     margin: 0;
