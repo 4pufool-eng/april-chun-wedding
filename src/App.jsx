@@ -38,10 +38,10 @@ export default function App() {
     const light = stage === 'rsvp' || stage === 'fading';
     // On the cover, the phone's status bar and any bounce/overscroll area match the ticket colours,
     // so the ticket reads as edge-to-edge from top to bottom.
-    document.body.style.background = light ? '#FFFFFF' : '#4A0E10';
+    document.body.style.backgroundColor = light ? '#FFFFFF' : '#4A0E10';
     // The area above the page (pull-down bounce on iPhone) uses the ticket's top burgundy,
     // and the bounce itself is switched off on the cover so no other colour can show.
-    document.documentElement.style.background = light ? '#FFFFFF' : '#4A0E10';
+    document.documentElement.style.backgroundColor = light ? '#FFFFFF' : '#4A0E10';
     document.documentElement.style.overscrollBehaviorY = light ? '' : 'none';
     document.body.style.overscrollBehaviorY = light ? '' : 'none';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#FFFFFF' : '#4A0E10');
@@ -56,7 +56,7 @@ export default function App() {
       setTimeout(() => {
         setStage('rsvp');
         if (window.location.hash !== '#rsvp') window.history.pushState(null, '', '#rsvp');
-      }, quick ? 0 : 300);
+      }, quick ? 0 : 1000);
     }, quick ? 0 : 450 + 350);
   }, []);
 
@@ -73,7 +73,7 @@ export default function App() {
   return (
     <>
       {showRsvp && (
-        <div className="animate-[fadeIn_300ms_ease-out_both] bg-white" style={{ animationName: stage === 'fading' ? 'fadeIn' : 'none' }}>
+        <div className="animate-[fadeIn_1000ms_ease-in-out_both] bg-white" style={{ animationName: stage === 'fading' ? 'fadeIn' : 'none' }}>
           <RsvpPage onBack={backToTicket} />
         </div>
       )}
@@ -88,7 +88,7 @@ export default function App() {
       )}
       {showTicket && (
         <div
-          className={`${showRsvp ? 'fixed inset-0 z-10 bg-transparent' : 'relative bg-black'} flex min-h-[100svh] justify-center supports-[height:100dvh]:min-h-[100dvh] transition-opacity duration-300 ease-out`}
+          className={`${showRsvp ? 'fixed inset-0 z-10 bg-transparent' : 'relative bg-black'} flex min-h-[100svh] justify-center supports-[height:100dvh]:min-h-[100dvh] transition-opacity duration-1000 ease-in-out`}
           style={{ opacity: stage === 'fading' ? 0 : 1 }}
         >
           <div className="mx-auto flex h-[100svh] min-h-[600px] w-full max-w-app items-stretch self-center supports-[height:100dvh]:h-[100dvh] min-[431px]:max-h-[932px]">
