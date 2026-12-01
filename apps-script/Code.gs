@@ -256,9 +256,195 @@ function notify_(d, status, mealText) {
         'Your RSVP for the wedding of April & Chun',
         'Dear ' + d.name + ',\n\nThank you for your reply. Here is what we received:\n\n' + lines +
         '\n\nNeed to change something? Submit the form again with the same email address and we will update your RSVP.\n\nApril & Chun',
-        { name: 'April & Chun' });
+        { name: 'April & Chun', htmlBody: guestEmailHtml_(d, status) });
     }
   } catch (err) { console.error('Guest email failed', err); }
+}
+
+/* ---------- guest confirmation email (HTML) ---------- */
+
+var RSVP_DEADLINE = '31 December 2026';
+
+/** Escapes guest-typed text so it can never break or inject into the email HTML. */
+function esc_(v) {
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/** Builds the premium RSVP confirmation email. Optional rows are left out when empty. */
+function guestEmailHtml_(d, status) {
+  var attending = d.attendance === 'accept';
+  var updated = status === 'updated';
+  var C = { burgundy: '#4A0E10', wine: '#8C2A2E', cream: '#F6EDEA', paper: '#FBF8F6', card: '#FFFFFF',
+            ink: '#231C1D', muted: '#7A7273', line: '#E4DCDA', blush: '#CDB8B8' };
+  var serif = "'Instrument Serif', Georgia, 'Times New Roman', serif";
+  var sans = "Urbanist, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+  var firstName = esc_(String(d.name || '').split(' ')[0] || d.name);
+
+  var meals = [];
+  if (attending) {
+    for (var i = 0; i < d.meals.length; i++) {
+      var who = i === 0 ? '' : (d.guestNames[i - 1] || 'Guest ' + (i + 1)) + ': ';
+      meals.push(esc_(who + MEALS[d.meals[i]]));
+    }
+  }
+
+  function row(label, value, opts) {
+    if (value === '' || value == null) return '';
+    opts = opts || {};
+    return '' +
+      '<tr><td class="em-line" style="padding:14px 0;border-bottom:1px solid ' + C.line + ';' + (opts.last ? 'border-bottom:0;' : '') + '">' +
+        '<p class="em-label" style="margin:0 0 4px;font-family:' + sans + ';font-size:11px;line-height:14px;letter-spacing:0.18em;text-transform:uppercase;color:' + C.muted + ';">' + label + '</p>' +
+        '<p class="em-ink" style="margin:0;font-family:' + (opts.serif ? serif : sans) + ';font-size:' + (opts.serif ? '20px' : '16px') + ';line-height:' + (opts.serif ? '26px' : '24px') + ';color:' + C.ink + ';' + (opts.italic ? 'font-style:italic;' : '') + '">' + value + '</p>' +
+      '</td></tr>';
+  }
+
+  var rows = [
+    row('Guest', esc_(d.name), { serif: true }),
+    row('Email', esc_(d.email)),
+    row('Phone', esc_(d.phone)),
+    row('Attendance', attending ? 'Joyfully accepts' : 'Regretfully declines', { serif: true, italic: true }),
+    attending ? row('Number of guests', esc_(d.guestCount)) : '',
+    attending && d.guestNames.length ? row('Additional guests', esc_(d.guestNames.join(', '))) : '',
+    attending ? row(meals.length > 1 ? 'Main courses' : 'Main course', meals.join('<br>')) : '',
+    row('Dietary requirements', esc_(d.dietary)),
+    row('Your message', d.message ? '&ldquo;' + esc_(d.message).replace(/\r?\n/g, '<br>') + '&rdquo;' : '', { serif: true, italic: true })
+  ].filter(String);
+  // Remove the divider under the last row.
+  if (rows.length) rows[rows.length - 1] = rows[rows.length - 1].replace('border-bottom:1px solid ' + C.line + ';', '');
+
+  var preheader = attending
+    ? 'We can’t wait to celebrate with you. Here are your RSVP details.'
+    : 'Thank you for letting us know. You’ll be dearly missed.';
+  var eyebrow = updated ? 'RSVP UPDATED' : 'RSVP CONFIRMED';
+  var headline = attending ? 'We can’t wait to celebrate with you' : 'You’ll be dearly missed';
+  var intro = attending
+    ? 'Dear ' + firstName + ',<br><br>Thank you for ' + (updated ? 'updating your reply' : 'your kind reply') + '. It means the world to us that you’ll be there as we begin this new chapter together. Your place at our celebration is confirmed, and we look forward to sharing the day with you.'
+    : 'Dear ' + firstName + ',<br><br>Thank you for ' + (updated ? 'updating your reply' : 'letting us know') + '. We’re sorry you won’t be able to join us, but we’re so grateful for your love and warm wishes. You’ll be in our hearts on the day.';
+  var closing = attending
+    ? 'With love and gratitude, and see you soon,'
+    : 'With love and gratitude,';
+  var changeNote = attending
+    ? 'Plans changed? Simply submit the form again with the same email address by <strong style="color:' + C.ink + ';" class="em-ink">' + RSVP_DEADLINE + '</strong> and we’ll update your reply.'
+    : 'If your plans change, you’re always welcome to update your reply with the same email address by <strong style="color:' + C.ink + ';" class="em-ink">' + RSVP_DEADLINE + '</strong>.';
+
+  return '' +
+'<!DOCTYPE html>' +
+'<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">' +
+'<head>' +
+'<meta charset="utf-8">' +
+'<meta name="viewport" content="width=device-width, initial-scale=1">' +
+'<meta name="x-apple-disable-message-reformatting">' +
+'<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">' +
+'<meta name="color-scheme" content="light dark">' +
+'<meta name="supported-color-schemes" content="light dark">' +
+'<title>Your RSVP for the wedding of April &amp; Chun</title>' +
+'<!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->' +
+'<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Urbanist:wght@400;600;700&display=swap" rel="stylesheet">' +
+'<style>' +
+  'u + .body .gm-screen{background:#000;mix-blend-mode:screen;}' +
+  'u + .body .gm-diff{background:#000;mix-blend-mode:difference;}' +
+  ':root{color-scheme:light dark;supported-color-schemes:light dark;}' +
+  'body{margin:0!important;padding:0!important;width:100%!important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}' +
+  'table{border-collapse:collapse;mso-table-lspace:0;mso-table-rspace:0;}' +
+  'img{border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;}' +
+  'a{text-decoration:none;}' +
+  'a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;}' +
+  '@media screen and (max-width:620px){' +
+    '.em-container{width:100%!important;}' +
+    '.em-pad{padding-left:24px!important;padding-right:24px!important;}' +
+    '.em-cardpad{padding-left:20px!important;padding-right:20px!important;}' +
+    '.em-names{font-size:40px!important;line-height:44px!important;}' +
+    '.em-headline{font-size:28px!important;line-height:34px!important;}' +
+  '}' +
+  /* Dark mode (Apple Mail, iOS Mail, Outlook for Mac/iOS) */
+  '@media (prefers-color-scheme:dark){' +
+    '.em-bg{background-color:#1A0A0B!important;}' +
+    '.em-paper{background-color:#241314!important;}' +
+    '.em-card{background-color:#2E1A1B!important;border-color:#4A3133!important;}' +
+    '.em-ink,.em-ink strong{color:#F6EDEA!important;}' +
+    '.em-label,.em-muted{color:#C9B6B6!important;}' +
+    '.em-line{border-color:#4A3133!important;}' +
+    '.em-accent{color:#E7B7B9!important;}' +
+    '.em-rule{border-color:#6B3A3D!important;}' +
+  '}' +
+  /* Outlook.com dark mode */
+  '[data-ogsc] .em-ink{color:#F6EDEA!important;}' +
+  '[data-ogsc] .em-label,[data-ogsc] .em-muted{color:#C9B6B6!important;}' +
+  '[data-ogsc] .em-accent{color:#E7B7B9!important;}' +
+  '[data-ogsb] .em-bg{background-color:#1A0A0B!important;}' +
+  '[data-ogsb] .em-paper{background-color:#241314!important;}' +
+  '[data-ogsb] .em-card{background-color:#2E1A1B!important;}' +
+'</style>' +
+'</head>' +
+'<body class="em-bg body" style="margin:0;padding:0;background-color:' + C.cream + ';"><u></u>' +
+  // Preheader (inbox preview text)
+  '<div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:' + C.cream + ';opacity:0;">' + preheader + '&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>' +
+  '<table role="presentation" class="em-bg" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:' + C.cream + ';">' +
+  '<tr><td align="center" style="padding:32px 12px;">' +
+  '<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->' +
+  '<table role="presentation" class="em-container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">' +
+
+    // ---- Header: burgundy band with monogram and names ----
+    '<tr><td align="center" bgcolor="' + C.burgundy + '" style="background-color:' + C.burgundy + ';background-image:linear-gradient(' + C.burgundy + ',' + C.burgundy + ');border-radius:18px 18px 0 0;padding:44px 32px 40px;" class="em-pad"><div class="gm-screen"><div class="gm-diff">' +
+      '<p style="margin:0 0 22px;font-family:' + sans + ';font-size:10px;line-height:12px;font-weight:700;letter-spacing:0.3em;color:' + C.blush + ';">THE WEDDING OF</p>' +
+      '<p class="em-names" style="margin:0 0 6px;font-family:' + serif + ';font-size:48px;line-height:52px;font-style:italic;font-weight:400;color:' + C.cream + ';">April &amp; Chun</p>' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin-top:14px;"><tr>' +
+        '<td width="40" style="border-top:1px solid ' + C.blush + ';font-size:0;line-height:0;">&nbsp;</td>' +
+        '<td style="padding:0 12px;font-family:' + sans + ';font-size:10px;line-height:12px;font-weight:700;letter-spacing:0.3em;color:' + C.cream + ';white-space:nowrap;">' + eyebrow + '</td>' +
+        '<td width="40" style="border-top:1px solid ' + C.blush + ';font-size:0;line-height:0;">&nbsp;</td>' +
+      '</tr></table>' +
+    '</div></div></td></tr>' +
+
+    // ---- Perforation (ticket tear line) ----
+    '<tr><td bgcolor="' + C.burgundy + '" style="background-color:' + C.burgundy + ';background-image:linear-gradient(' + C.burgundy + ',' + C.burgundy + ');padding:0 24px;font-size:0;line-height:0;">' +
+      '<div style="border-top:1.5px dashed ' + C.blush + ';opacity:0.6;height:0;line-height:0;font-size:0;">&nbsp;</div>' +
+    '</td></tr>' +
+    '<tr><td bgcolor="' + C.burgundy + '" style="background-color:' + C.burgundy + ';background-image:linear-gradient(' + C.burgundy + ',' + C.burgundy + ');height:14px;font-size:0;line-height:0;">&nbsp;</td></tr>' +
+
+    // ---- Body ----
+    '<tr><td class="em-paper em-pad" bgcolor="' + C.paper + '" style="background-color:' + C.paper + ';padding:44px 48px 12px;">' +
+      '<h1 class="em-headline em-accent" style="margin:0 0 20px;font-family:' + serif + ';font-size:32px;line-height:38px;font-weight:400;font-style:italic;color:' + C.burgundy + ';text-align:center;">' + headline + '</h1>' +
+      '<p class="em-ink" style="margin:0;font-family:' + sans + ';font-size:16px;line-height:26px;color:' + C.ink + ';">' + intro + '</p>' +
+    '</td></tr>' +
+
+    // ---- RSVP summary card ----
+    '<tr><td class="em-paper em-pad" bgcolor="' + C.paper + '" style="background-color:' + C.paper + ';padding:28px 48px 8px;">' +
+      '<table role="presentation" class="em-card" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;background-color:' + C.card + ';border:1px solid ' + C.line + ';border-radius:14px;">' +
+        '<tr><td class="em-cardpad" style="padding:22px 28px 8px;">' +
+          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+            '<td class="em-accent" style="font-family:' + sans + ';font-size:11px;line-height:14px;font-weight:700;letter-spacing:0.22em;color:' + C.burgundy + ';">YOUR RSVP</td>' +
+            '<td align="right" class="em-muted" style="font-family:' + sans + ';font-size:11px;line-height:14px;letter-spacing:0.08em;color:' + C.muted + ';">' + (attending ? 'ATTENDING' : 'NOT ATTENDING') + '</td>' +
+          '</tr></table>' +
+        '</td></tr>' +
+        '<tr><td class="em-cardpad" style="padding:0 28px 8px;">' +
+          '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows.join('') + '</table>' +
+        '</td></tr>' +
+      '</table>' +
+    '</td></tr>' +
+
+    // ---- Change note + button ----
+    '<tr><td class="em-paper em-pad" bgcolor="' + C.paper + '" align="center" style="background-color:' + C.paper + ';padding:24px 48px 8px;">' +
+      '<p class="em-muted" style="margin:0;font-family:' + sans + ';font-size:14px;line-height:22px;color:' + C.muted + ';text-align:center;">' + changeNote + '</p>' +
+    '</td></tr>' +
+
+    // ---- Closing + signature ----
+    '<tr><td class="em-paper em-pad" bgcolor="' + C.paper + '" align="center" style="background-color:' + C.paper + ';padding:36px 48px 44px;border-radius:0 0 18px 18px;">' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td class="em-rule" width="48" style="border-top:1px solid ' + C.blush + ';font-size:0;line-height:0;">&nbsp;</td></tr></table>' +
+      '<p class="em-muted" style="margin:24px 0 8px;font-family:' + sans + ';font-size:15px;line-height:24px;color:' + C.muted + ';text-align:center;">' + closing + '</p>' +
+      '<p class="em-accent" style="margin:0;font-family:' + serif + ';font-size:36px;line-height:42px;font-style:italic;color:' + C.burgundy + ';text-align:center;">April &amp; Chun</p>' +
+    '</td></tr>' +
+
+    // ---- Footer ----
+    '<tr><td align="center" class="em-pad" style="padding:24px 48px 0;">' +
+      '<p class="em-muted" style="margin:0;font-family:' + sans + ';font-size:12px;line-height:18px;color:' + C.muted + ';text-align:center;">You’re receiving this because you replied to April &amp; Chun’s wedding invitation with this email address.</p>' +
+    '</td></tr>' +
+
+  '</table>' +
+  '<!--[if mso]></td></tr></table><![endif]-->' +
+  '</td></tr></table>' +
+'</body></html>';
 }
 
 function json_(obj) {
