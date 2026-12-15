@@ -1,3 +1,4 @@
+import Barcode from './Barcode.jsx';
 import SlideToRsvp from './SlideToRsvp.jsx';
 import { SITE } from '../config.js';
 
@@ -80,6 +81,14 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
         style={{ paddingBottom: 'max(24px, calc(env(safe-area-inset-bottom) + 12px))', marginTop: tear ? 16 : 0, transform: stubTear ? 'translateY(16px) rotate(1.5deg)' : 'none', transformOrigin: '70% 0%', transition: motion }}
       >
         <span className="perforation absolute left-[18px] right-[18px] top-0" aria-hidden="true" />
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[16px] font-bold tracking-[0.18em] text-white">ADMIT ONE</span>
+            <span className="text-[11px] font-medium tracking-[0.3em] text-cream">VIP GUEST</span>
+            <span className="font-mono text-[11px] tracking-[0.06em] text-blush">SERIAL {num} / {pad(SITE.totalTickets)}</span>
+          </div>
+          <Barcode />
+        </div>
         <SlideToRsvp onComplete={onSlideComplete} />
         <Notches position="top" />
       </section>
