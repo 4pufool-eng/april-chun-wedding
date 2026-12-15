@@ -9,7 +9,9 @@ export const SITE = {
 
   // Where / When shown on the couple photo
   eventVenue: 'NOTA Cafe · Setia Alam',
-  eventDate: 'March 27',
+  eventDay: 27,
+  eventMonth: 'March',
+  eventYear: 2027,
   eventTime: '7:00 PM — 9:30 PM',
 
   // Couple photo: put your image in /public/images/ and set the file name here,
