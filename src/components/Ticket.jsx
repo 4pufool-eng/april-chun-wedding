@@ -23,10 +23,39 @@ function calendarRows() {
   return [days.slice(0, 9), days.slice(9, 19), days.slice(19, 28), days.slice(28)].filter((r) => r.length);
 }
 
+/** Calendar with the wedding day circled, shown under "The wedding of April & Chun". */
+function EventCalendar() {
+  return (
+    <div className="flex flex-col items-center gap-2 text-center text-cream">
+      <div className="flex flex-col gap-1.5 text-[15px] font-bold">
+        {calendarRows().map((row, i) => (
+          <div key={i} className="flex justify-center gap-[2px]">
+            {row.map((d) => (
+              <span
+                key={d}
+                className={`flex w-8 items-center justify-center ${d === SITE.eventDay ? '-my-1 h-8 rounded-full border-[1.5px] border-cream' : ''}`}
+              >
+                {d}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="mt-1 text-[32px] leading-none" style={{ fontFamily: "'Pinyon Script', cursive" }}>
+        {SITE.eventMonth} {SITE.eventYear}
+      </div>
+      <div className="flex flex-col gap-[3px] text-[10px] font-bold uppercase tracking-[0.14em] text-blush">
+        <span>{SITE.eventVenue}</span>
+        <span className="font-medium">{SITE.eventTime}</span>
+      </div>
+    </div>
+  );
+}
+
 function CouplePhoto() {
   if (SITE.couplePhoto) {
     return (
-      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded">
+      <div className="min-h-0 w-full flex-1 overflow-hidden rounded">
         <img
           src={SITE.couplePhoto}
           alt={SITE.couplePhotoAlt}
@@ -35,32 +64,6 @@ function CouplePhoto() {
           fetchpriority="high"
           decoding="async"
         />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-3 pb-5 pt-[110px] text-center text-white"
-          style={{ background: 'linear-gradient(to top, rgba(30,8,10,.85), rgba(30,8,10,.55) 55%, rgba(30,8,10,0))' }}
-        >
-          <div className="flex flex-col gap-1.5 text-[16px] font-bold">
-            {calendarRows().map((row, i) => (
-              <div key={i} className="flex justify-center gap-[2px]">
-                {row.map((d) => (
-                  <span
-                    key={d}
-                    className={`flex w-8 items-center justify-center ${d === SITE.eventDay ? '-my-1 h-8 rounded-full border-[1.5px] border-white' : ''}`}
-                  >
-                    {d}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-          <div className="mt-1 text-[34px] leading-none" style={{ fontFamily: "'Pinyon Script', cursive" }}>
-            {SITE.eventMonth} {SITE.eventYear}
-          </div>
-          <div className="flex flex-col gap-[3px] text-[10px] font-bold uppercase tracking-[0.14em]">
-            <span>{SITE.eventVenue}</span>
-            <span className="font-medium">{SITE.eventTime}</span>
-          </div>
-        </div>
       </div>
     );
   }
@@ -105,6 +108,8 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
           <h1 className="font-serif text-[44px] italic leading-[46px] text-cream">{SITE.headline}</h1>
           <p className="text-[10px] font-medium tracking-[0.3em] text-blush">{SITE.smallHeading}</p>
         </div>
+
+        <EventCalendar />
 
         <Notches position="bottom" />
       </section>
