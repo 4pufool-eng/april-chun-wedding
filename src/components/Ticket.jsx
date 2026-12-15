@@ -20,7 +20,7 @@ function CouplePhoto() {
       <img
         src={SITE.couplePhoto}
         alt={SITE.couplePhotoAlt}
-        className="my-auto max-h-[50svh] min-h-0 w-full flex-1 rounded object-cover"
+        className="min-h-0 w-full flex-1 rounded object-cover"
         fetchpriority="high"
         decoding="async"
       />
