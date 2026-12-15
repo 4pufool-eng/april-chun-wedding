@@ -105,8 +105,7 @@ function CouplePhoto() {
           className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-1.5 px-3 pb-[18px] pt-[90px] text-center"
           style={{ background: 'linear-gradient(to top, rgba(30,8,10,.8), rgba(30,8,10,.45) 55%, rgba(30,8,10,0))' }}
         >
-          <h1 className="font-serif text-[46px] italic leading-[48px] text-cream">{SITE.headline}</h1>
-          <p className="text-[10px] font-medium tracking-[0.3em] text-blush">{SITE.smallHeading}</p>
+          <EventCalendar />
         </div>
       </div>
     );
@@ -143,8 +142,6 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
       >
 
         <CouplePhoto />
-
-        <EventCalendar />
 
         <Notches position="bottom" />
       </section>
