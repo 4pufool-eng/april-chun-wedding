@@ -15,6 +15,14 @@ function Notches({ position }) {
   );
 }
 
+/** Days of the event month, split into rows like the reference calendar: 9, 10, 9, then the rest. */
+function calendarRows() {
+  const month = new Date(`${SITE.eventMonth} 1, ${SITE.eventYear}`).getMonth();
+  const total = new Date(SITE.eventYear, month + 1, 0).getDate();
+  const days = Array.from({ length: total }, (_, i) => i + 1);
+  return [days.slice(0, 9), days.slice(9, 19), days.slice(19, 28), days.slice(28)].filter((r) => r.length);
+}
+
 function CouplePhoto() {
   if (SITE.couplePhoto) {
     return (
@@ -28,20 +36,29 @@ function CouplePhoto() {
           decoding="async"
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3.5 px-3 pb-5 pt-[72px] text-center uppercase text-white"
-          style={{ background: 'linear-gradient(to top, rgba(30,8,10,.8), rgba(30,8,10,.45) 60%, rgba(30,8,10,0))' }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-3 pb-5 pt-[110px] text-center text-white"
+          style={{ background: 'linear-gradient(to top, rgba(30,8,10,.85), rgba(30,8,10,.55) 55%, rgba(30,8,10,0))' }}
         >
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[13px] font-bold tracking-[0.04em]">Where</span>
-            <span className="text-[13px] font-medium tracking-[0.02em]">{SITE.eventVenue}</span>
+          <div className="flex flex-col gap-1.5 text-[16px] font-bold">
+            {calendarRows().map((row, i) => (
+              <div key={i} className="flex justify-center gap-[2px]">
+                {row.map((d) => (
+                  <span
+                    key={d}
+                    className={`flex w-8 items-center justify-center ${d === SITE.eventDay ? '-my-1 h-8 rounded-full border-[1.5px] border-white' : ''}`}
+                  >
+                    {d}
+                  </span>
+                ))}
+              </div>
+            ))}
           </div>
-          <div className="flex flex-col gap-1.5">
-            <span className="text-[13px] font-bold tracking-[0.04em]">When</span>
-            <span className="text-[13px] font-medium leading-[1.35] tracking-[0.02em]">
-              {SITE.eventDate}
-              <br />
-              {SITE.eventTime}
-            </span>
+          <div className="mt-1 text-[34px] leading-none" style={{ fontFamily: "'Pinyon Script', cursive" }}>
+            {SITE.eventMonth} {SITE.eventYear}
+          </div>
+          <div className="flex flex-col gap-[3px] text-[10px] font-bold uppercase tracking-[0.14em]">
+            <span>{SITE.eventVenue}</span>
+            <span className="font-medium">{SITE.eventTime}</span>
           </div>
         </div>
       </div>
