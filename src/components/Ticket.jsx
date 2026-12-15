@@ -27,17 +27,10 @@ function EventCalendar() {
   );
 }
 
-/** Ornate bracket-shaped frame for the couple photo, stretched to the photo box. */
-const FRAME_PATH =
-  'M10 6C25 6 35 0 50 0C65 0 75 6 90 6Q90 10 94 10C94 30 100 35 100 50C100 65 94 70 94 90Q90 90 90 94C75 94 65 100 50 100C35 100 25 94 10 94Q10 90 6 90C6 70 0 65 0 50C0 35 6 30 6 10Q10 10 10 6Z';
-const FRAME_MASK = `url("data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='${FRAME_PATH}'/></svg>`,
-)}") center / 100% 100% no-repeat`;
-
 function CouplePhoto() {
   if (SITE.couplePhoto) {
     return (
-      <div className="relative min-h-0 w-full flex-1 overflow-hidden" style={{ WebkitMask: FRAME_MASK, mask: FRAME_MASK }}>
+      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded">
         <img
           src={SITE.couplePhoto}
           alt={SITE.couplePhotoAlt}
@@ -47,7 +40,7 @@ function CouplePhoto() {
           decoding="async"
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-1.5 px-3 pb-[44px] pt-[90px] text-center"
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-1.5 px-3 pb-[18px] pt-[90px] text-center"
           style={{ background: 'linear-gradient(to top, rgba(30,8,10,.8), rgba(30,8,10,.45) 55%, rgba(30,8,10,0))' }}
         >
           <h1 className="font-serif text-[46px] italic leading-[48px] text-cream">{SITE.headline}</h1>
