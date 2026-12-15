@@ -86,9 +86,8 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
         className="ticket-shadow relative flex min-h-0 flex-1 flex-col gap-[14px] overflow-hidden rounded-b-[4px] bg-burgundy px-[18px] pb-[22px] min-[431px]:rounded-t-[18px]"
         style={{ paddingTop: 'max(40px, calc(env(safe-area-inset-top) + 20px))', transform: tear ? 'rotate(-1.5deg) translateY(-8px)' : 'none', transformOrigin: '30% 100%', transition: motion }}
       >
-        <header className="flex items-center justify-between">
-          <span className="text-[10px] font-bold tracking-[0.18em] text-white">ADMIT ONE</span>
-          <span className="font-mono text-[10px] tracking-[0.06em] text-blush">— N° {num} —</span>
+        <header className="flex items-center justify-center">
+          <span className="text-[10px] font-bold tracking-[0.18em] text-white">SAVE THE DATE</span>
         </header>
 
         <CouplePhoto />
