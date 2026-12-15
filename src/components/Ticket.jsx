@@ -17,13 +17,16 @@ function Notches({ position }) {
 function CouplePhoto() {
   if (SITE.couplePhoto) {
     return (
-      <img
-        src={SITE.couplePhoto}
-        alt={SITE.couplePhotoAlt}
-        className="min-h-0 w-full flex-1 rounded object-cover"
-        fetchpriority="high"
-        decoding="async"
-      />
+      <div className="min-h-0 w-full flex-1 overflow-hidden rounded">
+        <img
+          src={SITE.couplePhoto}
+          alt={SITE.couplePhotoAlt}
+          className="h-full w-full object-cover"
+          style={{ transform: 'scale(1.2)', transformOrigin: '40% 30%' }}
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
     );
   }
   // Placeholder exactly as drawn in Figma until the real photo is added.
