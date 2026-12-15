@@ -15,34 +15,12 @@ function Notches({ position }) {
   );
 }
 
-/** Days of the event month, split into rows like the reference calendar: 9, 10, 9, then the rest. */
-function calendarRows() {
-  const month = new Date(`${SITE.eventMonth} 1, ${SITE.eventYear}`).getMonth();
-  const total = new Date(SITE.eventYear, month + 1, 0).getDate();
-  const days = Array.from({ length: total }, (_, i) => i + 1);
-  return [days.slice(0, 9), days.slice(9, 19), days.slice(19, 28), days.slice(28)].filter((r) => r.length);
-}
-
-/** Calendar with the wedding day circled, shown under "The wedding of April & Chun". */
+/** Wedding date, venue and time, shown under "The wedding of April & Chun". */
 function EventCalendar() {
   return (
     <div className="flex flex-col items-center gap-2 text-center text-cream">
-      <div className="flex flex-col gap-1.5 text-[15px] font-bold">
-        {calendarRows().map((row, i) => (
-          <div key={i} className="flex justify-center gap-[2px]">
-            {row.map((d) => (
-              <span
-                key={d}
-                className={`flex w-8 items-center justify-center ${d === SITE.eventDay ? '-my-1 h-8 rounded-full border-[1.5px] border-cream' : ''}`}
-              >
-                {d}
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
       <div className="mt-1 text-[32px] leading-none" style={{ fontFamily: "'Pinyon Script', cursive" }}>
-        {SITE.eventMonth} {SITE.eventYear}
+        {SITE.eventDay} {SITE.eventMonth} {SITE.eventYear}
       </div>
       <div className="flex flex-col gap-[3px] text-[10px] font-bold uppercase tracking-[0.14em] text-blush">
         <span>{SITE.eventVenue}</span>
