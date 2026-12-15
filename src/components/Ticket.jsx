@@ -19,12 +19,9 @@ function Notches({ position }) {
 function EventCalendar() {
   return (
     <div className="flex flex-col items-center gap-2 text-center text-cream">
-      <div className="mt-1 text-[32px] leading-none" style={{ fontFamily: "'Pinyon Script', cursive" }}>
-        {SITE.eventDay} {SITE.eventMonth} {SITE.eventYear}
-      </div>
       <div className="flex flex-col gap-[3px] text-[10px] font-bold uppercase tracking-[0.14em] text-blush">
         <span>{SITE.eventVenue}</span>
-        <span className="font-medium">{SITE.eventTime}</span>
+        <span className="font-medium">{SITE.eventDay} {SITE.eventMonth} {SITE.eventYear} · {SITE.eventTime}</span>
       </div>
     </div>
   );
