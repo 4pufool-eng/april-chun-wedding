@@ -18,7 +18,7 @@ function Notches({ position }) {
 function CouplePhoto() {
   if (SITE.couplePhoto) {
     return (
-      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded">
+      <div className="min-h-0 w-full flex-1 overflow-hidden rounded">
         <img
           src={SITE.couplePhoto}
           alt={SITE.couplePhotoAlt}
@@ -27,20 +27,6 @@ function CouplePhoto() {
           fetchpriority="high"
           decoding="async"
         />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center px-3 pb-[18px] pt-16 text-[#CDBE95]"
-          style={{ background: 'linear-gradient(to top, rgba(30,8,10,.78), rgba(30,8,10,0))' }}
-        >
-          <div className="flex w-full items-end justify-center gap-3.5">
-            <span className="mb-[18px] text-[13px]" style={{ fontFamily: "'Pinyon Script', cursive" }}>every love</span>
-            <span className="text-[58px] leading-[.9] tracking-[.02em]" style={{ fontFamily: "'Italiana', serif" }}>SAVE</span>
-            <span className="mb-[18px] text-[13px]" style={{ fontFamily: "'Pinyon Script', cursive" }}>every detail</span>
-          </div>
-          <div className="flex items-end leading-[.9]">
-            <span className="relative z-[1] -mr-[14px] text-[84px] leading-[.8]" style={{ fontFamily: "'Pinyon Script', cursive" }}>T</span>
-            <span className="text-[58px] tracking-[.02em]" style={{ fontFamily: "'Italiana', serif" }}>HE DATE</span>
-          </div>
-        </div>
       </div>
     );
   }
