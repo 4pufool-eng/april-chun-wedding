@@ -30,7 +30,7 @@ function EventCalendar() {
 function CouplePhoto() {
   if (SITE.couplePhoto) {
     return (
-      <div className="min-h-0 w-full flex-1 overflow-hidden rounded">
+      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded">
         <img
           src={SITE.couplePhoto}
           alt={SITE.couplePhotoAlt}
@@ -39,6 +39,13 @@ function CouplePhoto() {
           fetchpriority="high"
           decoding="async"
         />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-1.5 px-3 pb-[18px] pt-[90px] text-center"
+          style={{ background: 'linear-gradient(to top, rgba(30,8,10,.8), rgba(30,8,10,.45) 55%, rgba(30,8,10,0))' }}
+        >
+          <h1 className="font-serif text-[44px] italic leading-[46px] text-cream">{SITE.headline}</h1>
+          <p className="text-[10px] font-medium tracking-[0.3em] text-blush">{SITE.smallHeading}</p>
+        </div>
       </div>
     );
   }
@@ -78,11 +85,6 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
         </header>
 
         <CouplePhoto />
-
-        <div className="flex flex-col items-center gap-1.5 text-center">
-          <h1 className="font-serif text-[44px] italic leading-[46px] text-cream">{SITE.headline}</h1>
-          <p className="text-[10px] font-medium tracking-[0.3em] text-blush">{SITE.smallHeading}</p>
-        </div>
 
         <EventCalendar />
 
