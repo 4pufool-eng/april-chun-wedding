@@ -53,9 +53,6 @@ function CouplePhoto() {
           <h1 className="font-serif text-[56px] italic leading-[58px] text-cream">{SITE.headline}</h1>
           <p className="text-[12px] font-medium tracking-[0.3em] text-blush">{SITE.smallHeading}</p>
         </div>
-        <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d={FRAME_PATH} fill="none" stroke="#F6EDEA" strokeWidth="6" vectorEffect="non-scaling-stroke" />
-        </svg>
       </div>
     );
   }
