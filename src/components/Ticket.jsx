@@ -18,7 +18,7 @@ function Notches({ position }) {
 function CouplePhoto() {
   if (SITE.couplePhoto) {
     return (
-      <div className="min-h-0 w-full flex-1 overflow-hidden rounded">
+      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded">
         <img
           src={SITE.couplePhoto}
           alt={SITE.couplePhotoAlt}
@@ -27,6 +27,23 @@ function CouplePhoto() {
           fetchpriority="high"
           decoding="async"
         />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3.5 px-3 pb-5 pt-[72px] text-center uppercase text-white"
+          style={{ background: 'linear-gradient(to top, rgba(30,8,10,.8), rgba(30,8,10,.45) 60%, rgba(30,8,10,0))' }}
+        >
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[13px] font-bold tracking-[0.04em]">Where</span>
+            <span className="text-[13px] font-medium tracking-[0.02em]">{SITE.eventVenue}</span>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <span className="text-[13px] font-bold tracking-[0.04em]">When</span>
+            <span className="text-[13px] font-medium leading-[1.35] tracking-[0.02em]">
+              {SITE.eventDate}
+              <br />
+              {SITE.eventTime}
+            </span>
+          </div>
+        </div>
       </div>
     );
   }
