@@ -42,7 +42,7 @@ function CouplePhoto() {
           src={SITE.couplePhoto}
           alt={SITE.couplePhotoAlt}
           className="h-full w-full object-cover"
-          style={{ transform: 'scale(1.2)', transformOrigin: '0% 0%', objectPosition: '10% 0%' }}
+          style={{ objectPosition: '10% 0%' }}
           fetchpriority="high"
           decoding="async"
         />
