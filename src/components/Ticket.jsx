@@ -27,11 +27,12 @@ function PosterDetails() {
   const small = 'text-[9px] leading-[1.3]';
   return (
     <div
-      className="pointer-events-none absolute inset-0 p-3.5 text-white"
+      className="pointer-events-none absolute inset-0 flex flex-col p-3.5 text-white"
       style={{
         fontFamily: POSTER_FONT,
         textShadow: '0 1px 12px rgba(0,0,0,.25)',
-        background: 'linear-gradient(to bottom, rgba(20,6,8,.35), rgba(20,6,8,.12) 30%, rgba(20,6,8,.12))',
+        background:
+          'linear-gradient(to bottom, rgba(20,6,8,.35), rgba(20,6,8,.12) 30%, rgba(20,6,8,.12) 55%, rgba(20,6,8,.55))',
       }}
     >
       <div className="flex items-start justify-between">
@@ -42,12 +43,21 @@ function PosterDetails() {
           <span className="block">Wedding</span>
         </div>
       </div>
-      <div className="mt-[26px] flex justify-between">
-        <div className={big}>
-          <span className="block">{hour}</span>
-          <span className="block">{ampm}</span>
+      <div className={`mt-[26px] ${big}`}>
+        <span className="block">{hour}</span>
+        <span className="block">{ampm}</span>
+      </div>
+
+      <div className="mt-auto">
+        <div className={`text-right ${big}`}>
+          <span className="block">{SITE.eventLatitude}</span>
+          <span className="block">N</span>
         </div>
-        <div className="flex gap-3.5">
+        <div className={big}>
+          <span className="block">{SITE.eventLongitude}</span>
+          <span className="block">E</span>
+        </div>
+        <div className="mt-3.5 flex justify-between">
           <div className={small}>
             <span className="block">
               {SITE.eventDay} {SITE.eventMonth} {SITE.eventYear}
@@ -63,14 +73,6 @@ function PosterDetails() {
             ))}
           </div>
         </div>
-      </div>
-      <div className={`absolute right-3.5 top-[46%] text-right ${big}`}>
-        <span className="block">{SITE.eventLatitude}</span>
-        <span className="block">N</span>
-      </div>
-      <div className={`absolute left-3.5 top-[62%] ${big}`}>
-        <span className="block">{SITE.eventLongitude}</span>
-        <span className="block">E</span>
       </div>
     </div>
   );
