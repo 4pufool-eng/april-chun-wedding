@@ -27,6 +27,67 @@ function EventCalendar() {
   );
 }
 
+const POSTER_FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+
+/** Swiss poster-style date, time, venue and coordinates laid over the couple photo. */
+function PosterDetails() {
+  const two = (n) => String(n).padStart(2, '0');
+  const month = new Date(`${SITE.eventMonth} 1, ${SITE.eventYear}`).getMonth() + 1;
+  const shortDate = `${two(SITE.eventDay)}.${two(month)}.${String(SITE.eventYear).slice(-2)}`;
+  const [hour, ampm] = SITE.eventTime.split(' — ')[0].replace(':00', '').split(' ');
+  const big = 'text-[46px] font-normal leading-[.9] tracking-[-0.03em]';
+  const small = 'text-[9px] leading-[1.3]';
+  return (
+    <div
+      className="pointer-events-none absolute inset-0 p-3.5 text-white"
+      style={{
+        fontFamily: POSTER_FONT,
+        textShadow: '0 1px 12px rgba(0,0,0,.25)',
+        background: 'linear-gradient(to bottom, rgba(20,6,8,.35), rgba(20,6,8,.12) 30%, rgba(20,6,8,.12))',
+      }}
+    >
+      <div className="flex items-start justify-between">
+        <div className={big}>{shortDate}</div>
+        <div className={`${small} w-24`}>
+          <span className="block">April &amp; Chun</span>
+          <span className="block">{SITE.eventYear}</span>
+          <span className="block">Wedding</span>
+        </div>
+      </div>
+      <div className="mt-[26px] flex justify-between">
+        <div className={big}>
+          <span className="block">{hour}</span>
+          <span className="block">{ampm}</span>
+        </div>
+        <div className="flex gap-3.5">
+          <div className={small}>
+            <span className="block">
+              {SITE.eventDay} {SITE.eventMonth} {SITE.eventYear}
+            </span>
+            <span className="block">{SITE.eventTime}</span>
+          </div>
+          <div className={`${small} w-24`}>
+            <span className="block">{SITE.eventVenue.split(' · ')[0]}</span>
+            {SITE.eventAddress.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className={`absolute right-3.5 top-[46%] text-right ${big}`}>
+        <span className="block">{SITE.eventLatitude}</span>
+        <span className="block">N</span>
+      </div>
+      <div className={`absolute left-3.5 top-[62%] ${big}`}>
+        <span className="block">{SITE.eventLongitude}</span>
+        <span className="block">E</span>
+      </div>
+    </div>
+  );
+}
+
 function CouplePhoto() {
   if (SITE.couplePhoto) {
     return (
@@ -39,6 +100,7 @@ function CouplePhoto() {
           fetchpriority="high"
           decoding="async"
         />
+        <PosterDetails />
         <div
           className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-1.5 px-3 pb-[18px] pt-[90px] text-center"
           style={{ background: 'linear-gradient(to top, rgba(30,8,10,.8), rgba(30,8,10,.45) 55%, rgba(30,8,10,0))' }}
