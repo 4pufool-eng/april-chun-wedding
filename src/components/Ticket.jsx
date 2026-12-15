@@ -127,11 +127,6 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
 
         <CouplePhoto />
 
-        <div className="flex flex-col items-center gap-1.5 text-center">
-          <h1 className="font-serif text-[46px] italic leading-[48px] text-cream">{SITE.headline}</h1>
-          <p className="text-[10px] font-medium tracking-[0.3em] text-blush">{SITE.smallHeading}</p>
-        </div>
-
         <Notches position="bottom" />
       </section>
 
