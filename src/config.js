@@ -7,6 +7,11 @@ export const SITE = {
   headline: 'You’re Invited',
   smallHeading: 'THE WEDDING OF APRIL & CHUN',
 
+  // Where / When shown on the couple photo
+  eventVenue: 'NOTA Cafe · Setia Alam',
+  eventDate: 'March 27',
+  eventTime: '7:00 PM — 9:30 PM',
+
   // Couple photo: put your image in /public/images/ and set the file name here,
   // e.g. '/images/couple.jpg'. Leave as null to show the Figma placeholder.
   couplePhoto: '/images/WhatsApp%20Image%202026-12-16%20at%203.09.46%20AM.jpeg',
