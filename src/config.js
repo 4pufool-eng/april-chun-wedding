@@ -12,7 +12,7 @@ export const SITE = {
   eventDay: 27,
   eventMonth: 'March',
   eventYear: 2027,
-  eventTime: '7:00 PM — 9:30 PM',
+  eventTime: '6:00 PM — 9:30 PM',
   // Poster-style details on the photo
   eventAddress: ['Eco Ardence, Huni Sq.', 'Setia Alam, Selangor 40170'],
   eventLatitude: '3.0990°', // N
