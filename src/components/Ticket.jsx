@@ -63,7 +63,7 @@ function PosterDetails() {
             </span>
             <span className="block">{SITE.eventTime}</span>
           </div>
-          <div className={`${small} whitespace-nowrap`}>
+          <div className={`${small} whitespace-nowrap text-right`}>
             <span className="block">{SITE.eventVenue.split(' · ')[0]}</span>
             {SITE.eventAddress.map((line) => (
               <span key={line} className="block">
