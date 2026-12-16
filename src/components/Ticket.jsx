@@ -36,9 +36,9 @@ function PosterDetails() {
           'linear-gradient(to bottom, rgba(20,6,8,.35), rgba(20,6,8,.12) 30%, rgba(20,6,8,.12) 55%, rgba(20,6,8,.55))',
       }}
     >
-      <div className="flex items-end justify-between">
+      <div className="flex items-start justify-between">
         <div className={bigger}>{shortDate}</div>
-        <div className="text-right text-[22px] leading-[26px]">
+        <div className={`${small} text-right`}>
           <span className="block">April &amp; Chun</span>
           <span className="block">{SITE.eventYear} Wedding</span>
         </div>
