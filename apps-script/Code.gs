@@ -278,7 +278,7 @@ function guestEmailHtml_(d, status) {
   var updated = status === 'updated';
   var C = { burgundy: '#4A0E10', wine: '#8C2A2E', cream: '#F6EDEA', paper: '#FBF8F6', card: '#FFFFFF',
             ink: '#231C1D', muted: '#7A7273', line: '#E4DCDA', blush: '#CDB8B8' };
-  var serif = "'Instrument Serif', Georgia, 'Times New Roman', serif";
+  var serif = "Urbanist, 'Helvetica Neue', Helvetica, Arial, sans-serif";
   var sans = "Urbanist, 'Helvetica Neue', Helvetica, Arial, sans-serif";
   var firstName = esc_(String(d.name || '').split(' ')[0] || d.name);
 
@@ -296,7 +296,7 @@ function guestEmailHtml_(d, status) {
     return '' +
       '<tr><td class="em-line" style="padding:14px 0;border-bottom:1px solid ' + C.line + ';' + (opts.last ? 'border-bottom:0;' : '') + '">' +
         '<p class="em-label" style="margin:0 0 4px;font-family:' + sans + ';font-size:11px;line-height:14px;letter-spacing:0.18em;text-transform:uppercase;color:' + C.muted + ';">' + label + '</p>' +
-        '<p class="em-ink" style="margin:0;font-family:' + (opts.serif ? serif : sans) + ';font-size:' + (opts.serif ? '20px' : '16px') + ';line-height:' + (opts.serif ? '26px' : '24px') + ';color:' + C.ink + ';' + (opts.italic ? 'font-style:italic;' : '') + '">' + value + '</p>' +
+        '<p class="em-ink" style="margin:0;font-family:' + (opts.serif ? serif : sans) + ';font-size:' + (opts.serif ? '20px' : '16px') + ';line-height:' + (opts.serif ? '26px' : '24px') + ';color:' + C.ink + ';' + (opts.italic ? '' : '') + '">' + value + '</p>' +
       '</td></tr>';
   }
 
@@ -389,11 +389,9 @@ function guestEmailHtml_(d, status) {
     // ---- Header: burgundy band with monogram and names ----
     '<tr><td align="center" bgcolor="' + C.burgundy + '" style="background-color:' + C.burgundy + ';background-image:linear-gradient(' + C.burgundy + ',' + C.burgundy + ');border-radius:18px 18px 0 0;padding:44px 32px 40px;" class="em-pad"><div class="gm-screen"><div class="gm-diff">' +
       '<p style="margin:0 0 22px;font-family:' + sans + ';font-size:10px;line-height:12px;font-weight:700;letter-spacing:0.3em;color:' + C.blush + ';">THE WEDDING OF</p>' +
-      '<p class="em-names" style="margin:0 0 6px;font-family:' + serif + ';font-size:48px;line-height:52px;font-style:italic;font-weight:400;color:' + C.cream + ';">April &amp; Chun</p>' +
+      '<p class="em-names" style="margin:0 0 6px;font-family:' + serif + ';font-size:48px;line-height:52px;font-weight:400;color:' + C.cream + ';">April &amp; Chun</p>' +
       '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin-top:14px;"><tr>' +
-        '<td width="40" style="border-top:1px solid ' + C.blush + ';font-size:0;line-height:0;">&nbsp;</td>' +
         '<td style="padding:0 12px;font-family:' + sans + ';font-size:10px;line-height:12px;font-weight:700;letter-spacing:0.3em;color:' + C.cream + ';white-space:nowrap;">' + eyebrow + '</td>' +
-        '<td width="40" style="border-top:1px solid ' + C.blush + ';font-size:0;line-height:0;">&nbsp;</td>' +
       '</tr></table>' +
     '</div></div></td></tr>' +
 
@@ -405,7 +403,7 @@ function guestEmailHtml_(d, status) {
 
     // ---- Body ----
     '<tr><td class="em-paper em-pad" bgcolor="' + C.paper + '" style="background-color:' + C.paper + ';padding:44px 48px 12px;">' +
-      '<h1 class="em-headline em-accent" style="margin:0 0 20px;font-family:' + serif + ';font-size:32px;line-height:38px;font-weight:400;font-style:italic;color:' + C.burgundy + ';text-align:center;">' + headline + '</h1>' +
+      '<h1 class="em-headline em-accent" style="margin:0 0 20px;font-family:' + serif + ';font-size:32px;line-height:38px;font-weight:400;color:' + C.burgundy + ';text-align:center;">' + headline + '</h1>' +
       '<p class="em-ink" style="margin:0;font-family:' + sans + ';font-size:16px;line-height:26px;color:' + C.ink + ';">' + intro + '</p>' +
     '</td></tr>' +
 
@@ -433,7 +431,7 @@ function guestEmailHtml_(d, status) {
     '<tr><td class="em-paper em-pad" bgcolor="' + C.paper + '" align="center" style="background-color:' + C.paper + ';padding:36px 48px 44px;border-radius:0 0 18px 18px;">' +
       '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td class="em-rule" width="48" style="border-top:1px solid ' + C.blush + ';font-size:0;line-height:0;">&nbsp;</td></tr></table>' +
       '<p class="em-muted" style="margin:24px 0 8px;font-family:' + sans + ';font-size:15px;line-height:24px;color:' + C.muted + ';text-align:center;">' + closing + '</p>' +
-      '<p class="em-accent" style="margin:0;font-family:' + serif + ';font-size:36px;line-height:42px;font-style:italic;color:' + C.burgundy + ';text-align:center;">April &amp; Chun</p>' +
+      '<p class="em-accent" style="margin:0;font-family:' + serif + ';font-size:36px;line-height:42px;color:' + C.burgundy + ';text-align:center;">April &amp; Chun</p>' +
     '</td></tr>' +
 
     // ---- Footer ----
