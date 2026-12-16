@@ -38,7 +38,7 @@ function PosterDetails() {
     >
       <div className="flex items-end justify-between">
         <div className={bigger}>{shortDate}</div>
-        <div className="text-right text-[22px] leading-[24px]">
+        <div className="text-right text-[22px] leading-[26px]">
           <span className="block">April &amp; Chun</span>
           <span className="block">{SITE.eventYear} Wedding</span>
         </div>
