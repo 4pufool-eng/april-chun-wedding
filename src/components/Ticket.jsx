@@ -39,8 +39,7 @@ function PosterDetails() {
         <div className={big}>{shortDate}</div>
         <div className={`${small} w-24`}>
           <span className="block">April &amp; Chun</span>
-          <span className="block">{SITE.eventYear}</span>
-          <span className="block">Wedding</span>
+          <span className="block">{SITE.eventYear} Wedding</span>
         </div>
       </div>
       <div className={`mt-[26px] ${big}`}>
