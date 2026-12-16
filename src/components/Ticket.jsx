@@ -23,6 +23,7 @@ function PosterDetails() {
   const month = new Date(`${SITE.eventMonth} 1, ${SITE.eventYear}`).getMonth() + 1;
   const shortDate = `${two(SITE.eventDay)}.${two(month)}.${String(SITE.eventYear).slice(-2)}`;
   const [hour, ampm] = SITE.eventTime.split(' — ')[0].replace(':00', '').split(' ');
+  const bigger = 'text-[56px] font-normal leading-[.9] tracking-[-0.03em]';
   const big = 'text-[46px] font-normal leading-[.9] tracking-[-0.03em]';
   const small = 'text-[9px] leading-[1.3]';
   return (
@@ -36,13 +37,13 @@ function PosterDetails() {
       }}
     >
       <div className="flex items-start justify-between">
-        <div className={big}>{shortDate}</div>
+        <div className={bigger}>{shortDate}</div>
         <div className={`${small} text-right`}>
           <span className="block">April &amp; Chun</span>
           <span className="block">{SITE.eventYear} Wedding</span>
         </div>
       </div>
-      <div className={`mt-[26px] ${big}`}>
+      <div className={`mt-[26px] ${bigger}`}>
         <span className="block">{hour}</span>
         <span className="block">{ampm}</span>
       </div>
