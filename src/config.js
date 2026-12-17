@@ -20,7 +20,7 @@ export const SITE = {
 
   // Couple photo: put your image in /public/images/ and set the file name here,
   // e.g. '/images/couple.jpg'. Leave as null to show the Figma placeholder.
-  couplePhoto: '/images/IMG_8143.JPG.jpeg',
+  couplePhoto: '/images/WhatsApp%20Image%202026-12-16%20at%203.09.46%20AM.jpeg',
   couplePhotoAlt: 'April and Chun',
 
   // Ticket numbering. Each guest can get their own link, e.g. yoursite.com/?guest=014
