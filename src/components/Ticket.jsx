@@ -140,7 +140,6 @@ export default function Ticket({ ticketNumber, torn, onSlideComplete }) {
           <div className="flex flex-col gap-1.5">
             <span className="text-[16px] font-bold tracking-[0.18em] text-white">ADMIT ONE</span>
             <span className="text-[11px] font-medium tracking-[0.3em] text-cream">VIP GUEST</span>
-            <span className="font-mono text-[11px] tracking-[0.06em] text-blush">SERIAL {num} / {pad(SITE.totalTickets)}</span>
           </div>
           <Barcode />
         </div>
